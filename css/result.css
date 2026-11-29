@@ -139,3 +139,25 @@ header.scrolled .ico{max-width:250px}
 .scrl{padding:8px 18px;gap:0 22px;width:min(780px,100%)}
 .scrl p{font-size:clamp(9px,1.05vw,12px)}.scrl .sub{font-size:clamp(16px,1.7vw,20px)}
 .go{padding:.75em 1.05em;font-size:clamp(11px,1.5vw,16px)}.rp{font-size:17px}
+
+/* ---------- Mission Complete: painted papyrus (assets/images/mission-complete.webp, 1651x953) ----------
+   The picture holds only the artwork and the empty dark boxes; every word is live text placed on it in % of the picture.
+   Sizes use cqw (1cqw = 1% of the papyrus width) so the text scales with the picture. Not used on phones in portrait or on Game Over. */
+.es-res.art{background:#311700;padding:0}
+.es-res.art .pap{width:min(1651px,98vw,calc((100dvh - 16px)*1.7324));aspect-ratio:1651/953;max-height:none;container-type:inline-size}
+.es-res.art .pap-bg{filter:none;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.es-res.art .pap-in{inset:0;display:block}
+.es-res.art .pap-in>*{position:absolute;margin:0}
+.es-res.art .etitle{left:20.4%;right:19.6%;top:21.2%;font-size:5.05cqw;line-height:1.2}
+.es-res.art .eban{left:32.4%;width:36.3%;top:45.4%;height:6%;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;font-size:1.45cqw;white-space:nowrap}
+.es-res.art .esub{left:20%;right:20%;top:55.2%;height:4.8%;display:flex;align-items:center;justify-content:center;max-width:none;font-size:1.76cqw;line-height:1;white-space:nowrap}
+.es-res.art .estats{left:18.9%;width:63.7%;top:62.75%;height:12.2%;gap:1.76cqw}
+.es-res.art .st{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.es-res.art .st dt{font-size:1.86cqw}
+.es-res.art .st dd{margin:0;font-size:3cqw;line-height:1}
+.es-res.art .st.new dd{color:#7dff9a}
+.es-res.art .nr{left:7.7cqw;right:auto;top:-1.7cqw;font-size:1.3cqw;padding:.5em .6em;transform:rotate(-8deg);animation:popa .7s steps(2) infinite alternate;white-space:nowrap}
+@keyframes popa{to{transform:rotate(-8deg) translateY(-.3cqw)}}
+.es-res.art .etap{left:0;right:0;top:77.8%;height:3.6%;display:flex;align-items:center;justify-content:center;font-size:1.4cqw;white-space:nowrap}
+.es-res.art .etap .ar{display:none}
+@media(prefers-reduced-motion:reduce){.es-res.art .nr,.es-res.art .etap{animation:none}}

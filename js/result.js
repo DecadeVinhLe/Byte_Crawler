@@ -156,12 +156,19 @@ function renderUser(){
  renderRec()}
 
 /* ================= overlay: open / close ================= */
+/* Mission Complete uses the painted papyrus (assets/images/mission-complete.webp) with live text on top.
+   Phones in portrait and the Game Over screen keep the drawn SVG papyrus. */
+var ART="assets/images/mission-complete.webp?v=3";
+function paper(){
+ var win=OUT==="win",portrait=matchMedia("(max-width:700px) and (orientation:portrait)").matches,art=win&&!portrait;
+ res.classList.toggle("art",art);
+ $("papWrap").innerHTML=art?'<img class="pap-bg pap-art" src="'+ART+'" alt="" aria-hidden="true" draggable="false">':papyrus(OUT,portrait);
+ $("endDeco").innerHTML=art?"":(win?decoWin():dc(SW,24,16,2.2,"tw")+dc(SB,76,18,2.2,"tw"))}
 function build(out,d){
  var win=out==="win",ti=$("endTitle");
  res.dataset.out=out;OUT=out;
  ti.innerHTML=win?"<span>Mission</span><span>Complete</span>":"<span>Game</span><span>Over</span>";
- $("papWrap").innerHTML=papyrus(out,matchMedia("(max-width:700px) and (orientation:portrait)").matches);
- $("endDeco").innerHTML=win?decoWin():dc(SW,24,16,2.2,"tw")+dc(SB,76,18,2.2,"tw");
+ paper();
  if(win){
   $("endBan").textContent="Promotion quest cleared";
   $("endSub").textContent=d.first?"Rank up! You are now a Wyrm Slayer.":"The Wyrm falls again. Your record is updated.";
@@ -177,7 +184,7 @@ function build(out,d){
   selMenu($("endMenu").querySelector("button"))}
  $("endLive").textContent=win?"Mission complete. Clear time "+fmt(d.ms)+". Click anywhere or press Enter to continue.":"Game over. Choose Continue for the learning path, or Quit for the dashboard."}
 function open(out,d){
- clearTimeout(tmr);opener=document.activeElement;build(out,d);if(out==="win"){vid.preload="auto";vid.load()}
+ clearTimeout(tmr);if(out==="win"){var pre=new Image();pre.src=ART}opener=document.activeElement;build(out,d);if(out==="win"){vid.preload="auto";vid.load()}
  STAGE="res";res.hidden=false;cut.hidden=true;end.hidden=false;root.classList.add("end-lock");inert(true);
  setTimeout(function(){(out==="win"?res:$("endMenu").querySelector("button")).focus({preventScroll:true})},60)}
 function close(hash){
@@ -232,7 +239,7 @@ $("csReplay").addEventListener("click",function(){done=false;STAGE="cut";endImg.
 res.addEventListener("click",function(){if(OUT==="win")toCut()});
 res.addEventListener("keydown",function(e){if(OUT==="win"&&(e.key==="Enter"||e.key===" ")&&e.target===res){e.preventDefault();toCut()}});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape"||end.hidden)return;if(STAGE==="res"||STAGE==="fin"){e.preventDefault();close()}});
-matchMedia("(max-width:700px) and (orientation:portrait)").addEventListener&&matchMedia("(max-width:700px) and (orientation:portrait)").addEventListener("change",function(){if(!end.hidden&&STAGE==="res"&&$("papWrap").firstChild)$("papWrap").innerHTML=papyrus(OUT,matchMedia("(max-width:700px) and (orientation:portrait)").matches)});
+matchMedia("(max-width:700px) and (orientation:portrait)").addEventListener&&matchMedia("(max-width:700px) and (orientation:portrait)").addEventListener("change",function(){if(!end.hidden&&STAGE==="res"&&$("papWrap").firstChild)paper()});
 
 /* ================= public API used by boss.js ================= */
 function onBoss(){var b=$("boss");return!b||b.classList.contains("show")}

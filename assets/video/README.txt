@@ -8,3 +8,6 @@ intro.mp4            homepage video (1280x640, 120 s). Picture from the supplied
                      looped with a 4 s crossfade, loudness-normalised, faded out at the end.
 intro-poster.jpg     frame shown before play
 cutscene.mp4 is now Byte_Crawler_Wyrm_Has_Fallen_Cutscene_v5 (30 s, 1920x1080).
+
+about.mp4            About Us video (ByteCrawler_Team_Ad_v5_20s, 20 s, 1920x1080, re-encoded for web). Set in index.html: #introVideo data-video / data-poster.
+about-poster.jpg     frame shown before play

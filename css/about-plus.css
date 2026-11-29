@@ -18,3 +18,8 @@
 #about{background:#010d1b!important}
 #about .ab-hero,#about .ab-video,#about .ab-mission,#about .ab-believe,#about .ab-cta{background:#010d1b url(../assets/images/about-bg.png) center bottom/100% auto no-repeat!important;image-rendering:auto}
 #about .ab-believe{border-top:0}
+
+/* About video with a poster frame: show the picture, keep a light tint so the play button stays readable */
+#about .vbox.has-poster{background-size:cover;background-position:center;image-rendering:auto}
+#about .vbox.has-poster::before{background:rgba(6,8,34,.22)}
+#about .vbox video{object-fit:contain;background:#000}
