@@ -242,7 +242,8 @@ window.BCEnd={
   REC.last=ms;REC.wins++;var rec=ms!=null&&(REC.best==null||ms<REC.best);if(rec)REC.best=ms;
   REC.hist.unshift({ok:1,ms:ms,at:Date.now()});REC.hist=REC.hist.slice(0,8);saveRec();renderRec();
   clearTimeout(tmr);tmr=setTimeout(function(){if(onBoss())open("win",{ms:ms,rec:rec,first:first,best:REC.best})},1900)},
- lose:function(){var ms=T0?Date.now()-T0:null;T0=0;REC.losses++;REC.hist.unshift({ok:0,ms:ms,at:Date.now()});REC.hist=REC.hist.slice(0,8);saveRec();renderRec();
+ lose:function(hearts){if(hearts>0)return; /* never show Game Over while the player still has hearts */
+  var ms=T0?Date.now()-T0:null;T0=0;REC.losses++;REC.hist.unshift({ok:0,ms:ms,at:Date.now()});REC.hist=REC.hist.slice(0,8);saveRec();renderRec();
   clearTimeout(tmr);tmr=setTimeout(function(){if(onBoss())open("lose",{ms:ms})},1500)},
  preview:function(out){if(out==="lose"){REC.losses=Math.max(REC.losses,1);open("lose",{ms:131400})}else{var b=REC.best==null?204300:REC.best;open("win",{ms:b,rec:true,first:true,best:b})}}};
 window.BCREC={render:renderRec};
