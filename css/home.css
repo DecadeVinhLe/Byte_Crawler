@@ -49,7 +49,7 @@
 .easy-txt .btn{margin-top:32px}
 /* video slot (2:1, matches intro.mp4 1280x640). Shows a placeholder until assets/video/intro.mp4 exists */
 .easy-video{position:relative;margin:26px 0 0;width:100%;max-width:640px;aspect-ratio:2/1;background:var(--ink);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);overflow:hidden}
-.easy-video video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.easy-video video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .easy-video.has video{display:block}.easy-video.has .ev-ph{display:none}
 .ev-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--ink) radial-gradient(rgba(95,106,240,.35) 1.5px,transparent 1.6px) 0 0/14px 14px}
 .ev-play{width:56px;height:56px;background:var(--gold);border:3px solid #fff;box-shadow:4px 4px 0 rgba(0,0,0,.5);position:relative}
@@ -69,3 +69,10 @@
 @media(max-width:860px){.hero{padding:40px 0 60px}}
 
 @media(max-width:860px){.hero{min-height:380px;padding:72px 0 76px}.hero p{font-size:26px}}
+
+/* Fullscreen: show the whole frame (letterbox) so burned-in subtitles are never cropped, on any screen shape.
+   Author styles above (position/inset/object-fit) would otherwise override the browser's fullscreen defaults. */
+.easy-video video:fullscreen{position:static;width:100%;height:100%;object-fit:contain!important;background:#000}
+.easy-video video:-webkit-full-screen{position:static;width:100%;height:100%;object-fit:contain!important;background:#000}
+#about .vbox video:fullscreen{position:static;width:100%;height:100%;object-fit:contain!important;background:#000}
+#about .vbox video:-webkit-full-screen{position:static;width:100%;height:100%;object-fit:contain!important;background:#000}
